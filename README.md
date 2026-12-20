@@ -35,8 +35,11 @@ The project has Firebase Flutter packages and a Web options template at
    For `authDomain`, copy the value shown for the app (commonly
    `<project-id>.firebaseapp.com`). Copy `storageBucket` exactly as shown; the
    suffix can vary between Firebase projects.
-4. In **Authentication → Sign-in method**, enable **Email/Password**.
-5. Create a Cloud Firestore database and a Firebase Storage bucket.
+4. In **Authentication → Sign-in method**, enable **Email/Password** and
+   **Google**. Google login uses Firebase's web popup flow.
+5. In **Authentication → Settings → Authorized domains**, add the deployed
+   Vercel hostname (for example, `flutter-hotel-booking-application-8.vercel.app`).
+6. Create a Cloud Firestore database and a Firebase Storage bucket.
 
 `measurementId` is optional and is not used by this app. The Firebase web API
 key is a public client identifier; do not put service-account keys or other

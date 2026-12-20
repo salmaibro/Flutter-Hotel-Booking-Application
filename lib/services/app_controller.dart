@@ -83,6 +83,27 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> signInWithGoogle() async {
+    if (!kIsWeb) {
+      throw UnsupportedError('Google popup sign-in is only available on web.');
+    }
+
+    final result = await FirebaseAuth.instance.signInWithPopup(
+      GoogleAuthProvider(),
+    );
+    final user = result.user;
+    if (user == null) {
+      throw StateError('Google sign-in completed without a user.');
+    }
+
+    userEmail = user.email ?? '';
+    userName =
+        user.displayName ?? userEmail.split('@').first.replaceAll('.', ' ');
+    isAuthenticated = true;
+    await loadBookings();
+    notifyListeners();
+  }
+
   Future<void> register(String name, String email, String password) async {
     final result = await FirebaseAuth.instance.createUserWithEmailAndPassword(
       email: email.trim(),
